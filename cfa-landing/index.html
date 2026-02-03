@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFA - Cooperative Freight Alliance | The Future of Australian Freight</title>
+    <meta name="description" content="CFA connects shippers directly with carriers. No brokers, no hidden fees. Join the freight revolution in Australia.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'cfa-dark': '#0a0a0a',
+                        'cfa-blue': '#0066FF',
+                        'cfa-blue-dark': '#0052cc',
+                        'cfa-green': '#00D26A',
+                        'cfa-orange': '#FF6B00',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0066FF 0%, #00D26A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse at top, rgba(0, 102, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(0, 210, 106, 0.1) 0%, transparent 50%),
+                        #0a0a0a;
+        }
+
+        .card-glow {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(0, 210, 106, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 0, 0, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, rgba(0, 210, 106, 0.1) 0%, rgba(0, 102, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 210, 106, 0.2);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .truck-line {
+            background: linear-gradient(90deg, transparent, #0066FF, transparent);
+            height: 2px;
+            animation: moveLine 3s linear infinite;
+        }
+
+        @keyframes moveLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .counter {
+            display: inline-block;
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0066FF 0%, #0052cc 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-blur {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-cfa-dark text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cfa-blue to-cfa-green rounded-lg flex items-center justify-center font-bold text-lg">
+                        CFA
+                    </div>
+                    <span class="font-semibold text-lg hidden sm:block">Cooperative Freight Alliance</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#problem" class="text-gray-400 hover:text-white transition">The Problem</a>
+                    <a href="#solution" class="text-gray-400 hover:text-white transition">Our Solution</a>
+                    <a href="#market" class="text-gray-400 hover:text-white transition">Market</a>
+                    <a href="#join" class="text-gray-400 hover:text-white transition">Join</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#join" class="btn-primary px-5 py-2.5 rounded-lg font-medium">Get Early Access</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <div class="grid-bg absolute inset-0 opacity-50"></div>
+
+        <!-- Animated elements -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-cfa-blue/20 rounded-full blur-[100px] animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-cfa-green/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-8">
+                        <span class="w-2 h-2 bg-cfa-green rounded-full animate-pulse"></span>
+                        <span class="text-sm text-gray-300">Launching in Australia 2026</span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                        Freight Without
+                        <span class="gradient-text"> The Middleman</span>
+                    </h1>
+
+                    <p class="text-xl text-gray-400 mb-8 leading-relaxed max-w-xl">
+                        CFA connects Australian shippers directly with carriers. No brokers taking 15-20% margins. No wasted hours. Just technology powering real transport work.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <a href="#join" class="btn-primary px-8 py-4 rounded-xl font-semibold text-lg text-center">
+                            Join the Revolution
+                        </a>
+                        <a href="#market" class="px-8 py-4 rounded-xl font-semibold text-lg border border-white/20 hover:bg-white/5 transition text-center">
+                            See the Numbers
+                        </a>
+                    </div>
+
+                    <!-- Quick stats -->
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-3xl font-bold text-cfa-blue">$80B+</div>
+                            <div class="text-sm text-gray-500">AU Freight Market</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-cfa-orange">15-20%</div>
+                            <div class="text-sm text-gray-500">Broker Margins</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-cfa-green">0%</div>
+                            <div class="text-sm text-gray-500">CFA Hidden Fees</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual element -->
+                <div class="relative hidden lg:block">
+                    <div class="relative animate-float">
+                        <!-- Truck visualization -->
+                        <svg viewBox="0 0 400 300" class="w-full h-auto">
+                            <!-- Road -->
+                            <rect x="0" y="220" width="400" height="60" fill="rgba(255,255,255,0.02)" rx="8"/>
+                            <line x1="0" y1="250" x2="400" y2="250" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="20,20"/>
+
+                            <!-- Truck body -->
+                            <rect x="80" y="140" width="200" height="80" rx="8" fill="url(#truckGradient)"/>
+                            <rect x="280" y="160" width="60" height="60" rx="8" fill="rgba(0,102,255,0.8)"/>
+
+                            <!-- Windows -->
+                            <rect x="290" y="170" width="40" height="30" rx="4" fill="rgba(255,255,255,0.2)"/>
+
+                            <!-- Wheels -->
+                            <circle cx="130" cy="220" r="25" fill="#1a1a1a" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+                            <circle cx="130" cy="220" r="12" fill="rgba(0,102,255,0.5)"/>
+                            <circle cx="250" cy="220" r="25" fill="#1a1a1a" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+                            <circle cx="250" cy="220" r="12" fill="rgba(0,102,255,0.5)"/>
+                            <circle cx="310" cy="220" r="25" fill="#1a1a1a" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+                            <circle cx="310" cy="220" r="12" fill="rgba(0,102,255,0.5)"/>
+
+                            <!-- Tech elements -->
+                            <circle cx="180" cy="100" r="30" fill="none" stroke="rgba(0,210,106,0.5)" stroke-width="2" stroke-dasharray="5,5">
+                                <animate attributeName="r" values="30;40;30" dur="2s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="180" cy="100" r="8" fill="#00D26A"/>
+
+                            <!-- Connection lines -->
+                            <line x1="180" y1="108" x2="180" y2="140" stroke="rgba(0,210,106,0.5)" stroke-width="2"/>
+
+                            <!-- Data points -->
+                            <circle cx="100" cy="60" r="4" fill="#0066FF">
+                                <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="260" cy="50" r="4" fill="#0066FF">
+                                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="320" cy="80" r="4" fill="#00D26A">
+                                <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+
+                            <!-- Connection lines to data points -->
+                            <line x1="100" y1="60" x2="180" y2="100" stroke="rgba(0,102,255,0.3)" stroke-width="1"/>
+                            <line x1="260" y1="50" x2="180" y2="100" stroke="rgba(0,102,255,0.3)" stroke-width="1"/>
+                            <line x1="320" y1="80" x2="180" y2="100" stroke="rgba(0,210,106,0.3)" stroke-width="1"/>
+
+                            <defs>
+                                <linearGradient id="truckGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:rgba(0,102,255,0.6)"/>
+                                    <stop offset="100%" style="stop-color:rgba(0,210,106,0.4)"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Floating cards -->
+                    <div class="absolute top-0 right-0 card-glow rounded-xl p-4 animate-float" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-cfa-green/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm">Load Matched</div>
+                                <div class="text-xs text-gray-400">Sydney → Melbourne</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-20 left-0 card-glow rounded-xl p-4 animate-float" style="animation-delay: 2s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-cfa-blue/20 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-cfa-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-sm">$2,400 Saved</div>
+                                <div class="text-xs text-gray-400">No broker fees</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-white/50 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Australian Market Stats -->
+    <section id="market" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    The Australian Freight
+                    <span class="gradient-text"> Opportunity</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Australia's freight industry is massive, fragmented, and ripe for disruption. Here's why CFA will change everything.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="stat-card rounded-2xl p-8 text-center hover:border-cfa-blue/30 transition-all duration-300">
+                    <div class="text-5xl font-bold gradient-text mb-2" data-target="80">$0B</div>
+                    <div class="text-gray-400 mb-4">Annual Freight Revenue</div>
+                    <div class="text-sm text-gray-500">Australia's road freight market size</div>
+                </div>
+
+                <div class="stat-card rounded-2xl p-8 text-center hover:border-cfa-blue/30 transition-all duration-300">
+                    <div class="text-5xl font-bold text-cfa-orange mb-2" data-target="50000">0</div>
+                    <div class="text-gray-400 mb-4">Trucking Companies</div>
+                    <div class="text-sm text-gray-500">Fragmented, needing connection</div>
+                </div>
+
+                <div class="stat-card rounded-2xl p-8 text-center hover:border-cfa-blue/30 transition-all duration-300">
+                    <div class="text-5xl font-bold text-cfa-blue mb-2" data-target="200">0K</div>
+                    <div class="text-gray-400 mb-4">Active Trucks</div>
+                    <div class="text-sm text-gray-500">Heavy vehicles on Australian roads</div>
+                </div>
+
+                <div class="stat-card rounded-2xl p-8 text-center hover:border-cfa-blue/30 transition-all duration-300">
+                    <div class="text-5xl font-bold text-cfa-green mb-2" data-target="35">0%</div>
+                    <div class="text-gray-400 mb-4">Empty Running</div>
+                    <div class="text-sm text-gray-500">Trucks traveling without cargo</div>
+                </div>
+            </div>
+
+            <!-- Additional context -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-glow rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-blue/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Vast Distances</h3>
+                    <p class="text-gray-400">Australia's unique geography means freight is essential. Sydney to Perth is 4,000km - logistics efficiency is critical.</p>
+                </div>
+
+                <div class="card-glow rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-orange/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Fragmented Industry</h3>
+                    <p class="text-gray-400">90% of trucking companies have fewer than 5 trucks. No unified platform connects them efficiently.</p>
+                </div>
+
+                <div class="card-glow rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-green/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Growing Demand</h3>
+                    <p class="text-gray-400">E-commerce growth of 15% annually drives freight demand. The industry needs modern solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section id="problem" class="py-24 bg-gradient-to-b from-transparent via-red-950/10 to-transparent">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    The Broken
+                    <span class="text-cfa-orange"> System</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Traditional freight brokerage is inefficient, expensive, and outdated. Here's what's costing you money.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="problem-card rounded-2xl p-8">
+                    <div class="text-6xl font-bold text-cfa-orange mb-4">15-20%</div>
+                    <h3 class="text-xl font-semibold mb-3">Broker Margins</h3>
+                    <p class="text-gray-400">Traditional brokers take 15-20% of every load. On a $10,000 shipment, that's $1,500-$2,000 going to middlemen instead of carriers.</p>
+                </div>
+
+                <div class="problem-card rounded-2xl p-8">
+                    <div class="text-6xl font-bold text-cfa-orange mb-4">4-6hrs</div>
+                    <h3 class="text-xl font-semibold mb-3">Time Wasted Daily</h3>
+                    <p class="text-gray-400">Carriers spend hours on phone calls, emails, and paperwork to find and book loads. Time that should be spent driving.</p>
+                </div>
+
+                <div class="problem-card rounded-2xl p-8">
+                    <div class="text-6xl font-bold text-cfa-orange mb-4">35%</div>
+                    <h3 class="text-xl font-semibold mb-3">Empty Miles</h3>
+                    <p class="text-gray-400">Over a third of truck miles are driven empty. Poor matching means wasted fuel, time, and environmental impact.</p>
+                </div>
+
+                <div class="problem-card rounded-2xl p-8">
+                    <div class="text-6xl font-bold text-cfa-orange mb-4">45+</div>
+                    <h3 class="text-xl font-semibold mb-3">Days to Get Paid</h3>
+                    <p class="text-gray-400">Carriers often wait 45-90 days for payment. Cash flow problems kill small trucking businesses.</p>
+                </div>
+
+                <div class="problem-card rounded-2xl p-8">
+                    <div class="text-6xl font-bold text-cfa-orange mb-4">0</div>
+                    <h3 class="text-xl font-semibold mb-3">Price Transparency</h3>
+                    <p class="text-gray-400">Shippers don't know the real rates. Carriers don't know fair market value. Brokers profit from this opacity.</p>
+                </div>
+
+                <div class="problem-card rounded-2xl p-8">
+                    <div class="text-6xl font-bold text-cfa-orange mb-4">1990s</div>
+                    <h3 class="text-xl font-semibold mb-3">Technology Era</h3>
+                    <p class="text-gray-400">Most freight is still booked via phone, fax, and email. The industry runs on spreadsheets and paper.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Solution Section -->
+    <section id="solution" class="py-24 bg-gradient-to-b from-transparent via-green-950/10 to-transparent">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    The CFA
+                    <span class="gradient-text"> Solution</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    We're building the platform that Convoy and Uber Freight promised - but actually designed for carriers and shippers, not investors.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="solution-card rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-green/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cooperative Model</h3>
+                    <p class="text-gray-400">CFA is owned by its members. Profits go back to carriers and shippers, not Silicon Valley VCs. True alignment of interests.</p>
+                </div>
+
+                <div class="solution-card rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-blue/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">AI-Powered Matching</h3>
+                    <p class="text-gray-400">Intelligent algorithms match loads with carriers based on location, capacity, preferences, and historical performance. Seconds, not hours.</p>
+                </div>
+
+                <div class="solution-card rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-green/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Transparent Pricing</h3>
+                    <p class="text-gray-400">See real market rates. No hidden fees. Flat platform fee of 5% - that's it. Compare to 15-20% broker margins.</p>
+                </div>
+
+                <div class="solution-card rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-blue/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Instant Payments</h3>
+                    <p class="text-gray-400">Get paid within 24-48 hours of delivery confirmation. No more waiting 45+ days. Keep your cash flow healthy.</p>
+                </div>
+
+                <div class="solution-card rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-green/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Real-Time Tracking</h3>
+                    <p class="text-gray-400">GPS tracking, ETA updates, and proof of delivery - all in one platform. Complete visibility for shippers and carriers.</p>
+                </div>
+
+                <div class="solution-card rounded-2xl p-8">
+                    <div class="w-14 h-14 bg-cfa-blue/20 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-cfa-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Mobile-First</h3>
+                    <p class="text-gray-400">Book, track, and manage loads from your phone. Designed for drivers on the road, not desk workers.</p>
+                </div>
+            </div>
+
+            <!-- Comparison -->
+            <div class="card-glow rounded-2xl p-8 md:p-12">
+                <h3 class="text-2xl font-bold mb-8 text-center">The CFA Difference</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="text-left py-4 px-4 text-gray-400 font-medium">Feature</th>
+                                <th class="text-center py-4 px-4 text-gray-400 font-medium">Traditional Broker</th>
+                                <th class="text-center py-4 px-4 text-gray-400 font-medium">Uber Freight / Convoy</th>
+                                <th class="text-center py-4 px-4 gradient-text font-bold">CFA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-white/5">
+                                <td class="py-4 px-4">Platform Fee</td>
+                                <td class="text-center py-4 px-4 text-cfa-orange">15-20%</td>
+                                <td class="text-center py-4 px-4 text-cfa-orange">10-15%</td>
+                                <td class="text-center py-4 px-4 text-cfa-green font-semibold">5%</td>
+                            </tr>
+                            <tr class="border-b border-white/5">
+                                <td class="py-4 px-4">Payment Speed</td>
+                                <td class="text-center py-4 px-4 text-gray-500">45-90 days</td>
+                                <td class="text-center py-4 px-4 text-gray-400">7-14 days</td>
+                                <td class="text-center py-4 px-4 text-cfa-green font-semibold">24-48 hours</td>
+                            </tr>
+                            <tr class="border-b border-white/5">
+                                <td class="py-4 px-4">Ownership</td>
+                                <td class="text-center py-4 px-4 text-gray-500">Private</td>
+                                <td class="text-center py-4 px-4 text-gray-500">VC-backed</td>
+                                <td class="text-center py-4 px-4 text-cfa-green font-semibold">Cooperative</td>
+                            </tr>
+                            <tr class="border-b border-white/5">
+                                <td class="py-4 px-4">Price Transparency</td>
+                                <td class="text-center py-4 px-4 text-cfa-orange">None</td>
+                                <td class="text-center py-4 px-4 text-gray-400">Partial</td>
+                                <td class="text-center py-4 px-4 text-cfa-green font-semibold">Full</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4">Australian Focus</td>
+                                <td class="text-center py-4 px-4 text-gray-400">Yes</td>
+                                <td class="text-center py-4 px-4 text-cfa-orange">Limited</td>
+                                <td class="text-center py-4 px-4 text-cfa-green font-semibold">100%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    How It
+                    <span class="gradient-text"> Works</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- For Shippers -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-cfa-blue/20 rounded-lg flex items-center justify-center text-cfa-blue">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </span>
+                        For Shippers
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-blue rounded-full flex items-center justify-center flex-shrink-0 font-semibold">1</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Post Your Load</h4>
+                                <p class="text-gray-400">Enter pickup, delivery, cargo details. Takes 2 minutes.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-blue rounded-full flex items-center justify-center flex-shrink-0 font-semibold">2</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Get Instant Quotes</h4>
+                                <p class="text-gray-400">AI matches you with verified carriers. See transparent pricing.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-blue rounded-full flex items-center justify-center flex-shrink-0 font-semibold">3</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Book & Track</h4>
+                                <p class="text-gray-400">One-click booking. Real-time GPS tracking. Proof of delivery.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-green rounded-full flex items-center justify-center flex-shrink-0 font-semibold">4</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Save Money</h4>
+                                <p class="text-gray-400">Pay 5% platform fee instead of 15-20% broker margins.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- For Carriers -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-cfa-green/20 rounded-lg flex items-center justify-center text-cfa-green">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                        </span>
+                        For Carriers
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-green rounded-full flex items-center justify-center flex-shrink-0 font-semibold">1</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Set Your Preferences</h4>
+                                <p class="text-gray-400">Lanes, cargo types, equipment. Get matched to loads you want.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-green rounded-full flex items-center justify-center flex-shrink-0 font-semibold">2</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Browse & Book</h4>
+                                <p class="text-gray-400">See available loads with transparent pricing. Book instantly.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-green rounded-full flex items-center justify-center flex-shrink-0 font-semibold">3</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Deliver & Confirm</h4>
+                                <p class="text-gray-400">Mobile app for tracking, POD upload, and communication.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 bg-cfa-blue rounded-full flex items-center justify-center flex-shrink-0 font-semibold">4</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Get Paid Fast</h4>
+                                <p class="text-gray-400">Money in your account within 24-48 hours. No factoring needed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="join" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-cfa-blue/20 via-transparent to-cfa-green/20"></div>
+        <div class="grid-bg absolute inset-0 opacity-30"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-8">
+                <span class="w-2 h-2 bg-cfa-green rounded-full animate-pulse"></span>
+                <span class="text-sm text-gray-300">Limited early access spots available</span>
+            </div>
+
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                Join the Freight
+                <span class="gradient-text"> Revolution</span>
+            </h2>
+
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                Be among the first to experience CFA. Early members get founding member benefits and help shape the future of Australian freight.
+            </p>
+
+            <form class="max-w-md mx-auto mb-8">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        class="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-cfa-blue transition"
+                        required
+                    >
+                    <button type="submit" class="btn-primary px-8 py-4 rounded-xl font-semibold whitespace-nowrap">
+                        Get Early Access
+                    </button>
+                </div>
+            </form>
+
+            <div class="flex flex-wrap justify-center gap-8 text-sm text-gray-500">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Free to join
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    No commitment
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-cfa-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Founding member perks
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-cfa-blue to-cfa-green rounded-lg flex items-center justify-center font-bold text-lg">
+                            CFA
+                        </div>
+                        <span class="font-semibold text-lg">Cooperative Freight Alliance</span>
+                    </div>
+                    <p class="text-gray-400 max-w-md">
+                        Building the future of Australian freight. Connecting shippers and carriers directly, cutting out the middlemen.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">For Shippers</a></li>
+                        <li><a href="#" class="hover:text-white transition">For Carriers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">API</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    &copy; 2026 Cooperative Freight Alliance. All rights reserved.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Counter Animation Script -->
+    <script>
+        // Animate counters when they come into view
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const animateCounter = (element, target, suffix = '') => {
+            const duration = 2000;
+            const start = 0;
+            const startTime = performance.now();
+
+            const updateCounter = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const current = Math.floor(start + (target - start) * easeOutQuart);
+
+                if (suffix === 'B') {
+                    element.textContent = '$' + current + 'B';
+                } else if (suffix === 'K') {
+                    element.textContent = current + 'K';
+                } else if (suffix === '%') {
+                    element.textContent = current + '%';
+                } else {
+                    element.textContent = current.toLocaleString();
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            };
+
+            requestAnimationFrame(updateCounter);
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('[data-target]');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.dataset.target);
+                        const text = counter.textContent;
+                        let suffix = '';
+                        if (text.includes('B')) suffix = 'B';
+                        else if (text.includes('K')) suffix = 'K';
+                        else if (text.includes('%')) suffix = '%';
+
+                        animateCounter(counter, target, suffix);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('#market').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
